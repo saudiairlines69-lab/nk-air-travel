@@ -1,39 +1,36 @@
 
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NK AIR TRAVEL | Travel With Confidence</title>
+<title>NK AIR TRAVEL | Book Your Flight</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7fc;color:#152d49}
-header{background:#062b50;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f7fc;color:#142d49}
+header{background:#062b50;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
 .logo{font-size:25px;font-weight:bold;color:#ffd34d}
 .logo span{color:white}
-nav a{color:white;text-decoration:none;margin:0 9px;font-size:14px}
-.hero{padding:85px 18px;text-align:center;color:white;background:linear-gradient(110deg,#05264b,#0878bb)}
-.hero h1{font-size:38px;margin:10px}
-.hero p{font-size:17px;line-height:1.7}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
+.hero{padding:85px 18px;text-align:center;color:white;background:linear-gradient(120deg,#05264b,#0785c8)}
+.hero h1{font-size:40px;margin:12px}
+.hero p{font-size:17px;line-height:1.8}
 .tag{color:#ffd34d;font-weight:bold}
 .btn{display:inline-block;background:#ffd34d;color:#092c50;padding:14px 25px;border-radius:7px;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
-section{padding:45px 6%}
+section{padding:48px 6%}
 .heading{text-align:center;margin-bottom:28px}
 .heading h2{color:#07518b;font-size:28px}
-.booking{max-width:650px;margin:auto;background:white;padding:28px;border-radius:15px;box-shadow:0 5px 25px #dce5ef}
+.booking{max-width:700px;margin:auto;background:white;padding:28px;border-radius:15px;box-shadow:0 5px 25px #dce5ef}
 label{display:block;margin:14px 0 7px;font-weight:bold}
-input,select,textarea{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px;background:#fff}
-button{font-size:16px}
-.submit{width:100%;margin-top:22px;background:#087b49;color:white;border:0;padding:15px;border-radius:8px;font-weight:bold;cursor:pointer}
-.airlines{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:15px}
-.airline{background:white;padding:23px 10px;text-align:center;border-radius:12px;font-weight:bold;box-shadow:0 3px 12px #e1e7ef}
-.airline span{display:block;font-size:27px;margin-bottom:10px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px;background:white}
+.submit{width:100%;margin-top:22px;background:#087b49;color:white;border:0;padding:16px;border-radius:8px;font-weight:bold;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
+.airline,.service{background:white;padding:24px 12px;text-align:center;border-radius:12px;box-shadow:0 3px 12px #e1e7ef}
+.airline span,.service span{display:block;font-size:30px;margin-bottom:10px}
 .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
-.service{background:white;padding:25px;border-radius:12px;text-align:center;box-shadow:0 3px 12px #e1e7ef}
-.service span{font-size:32px}
 .contact{background:#e6f0fa;text-align:center}
 footer{background:#062b50;color:white;text-align:center;padding:25px;line-height:1.8}
+.hidden{display:none}
 @media(max-width:600px){
 header{justify-content:center;gap:15px}
 nav{width:100%;text-align:center}
@@ -43,6 +40,7 @@ nav a{margin:5px}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">✈ NK <span>AIR TRAVEL</span></div>
 <nav>
@@ -58,7 +56,7 @@ nav a{margin:5px}
 <h1>Your Journey, Our Responsibility</h1>
 <p>আপনার নিরাপদ ও সুন্দর ভ্রমণের বিশ্বস্ত সঙ্গী।<br>
 Domestic & International Air Ticket Booking</p>
-<a class="btn" href="#booking">BOOK YOUR FLIGHT</a>
+<a class="btn" href="#booking">BOOK YOUR FLIGHT ✈</a>
 </div>
 
 <section id="booking">
@@ -66,32 +64,45 @@ Domestic & International Air Ticket Booking</p>
 <h2>✈ Flight Booking Request</h2>
 <p>আপনার ভ্রমণের তথ্য দিয়ে বুকিং অনুরোধ পাঠান</p>
 </div>
+
 <div class="booking">
 <form onsubmit="sendBooking(event)">
 <label>Trip Type</label>
-<select id="trip">
-<option>One Way</option>
-<option>Round Trip</option>
+<select id="trip" onchange="toggleReturn()">
+<option value="One Way">One Way</option>
+<option value="Round Trip">Round Trip</option>
 </select>
+
 <label>From</label>
 <input id="from" placeholder="যাত্রা শুরুর স্থান" required>
+
 <label>Destination</label>
 <input id="to" placeholder="গন্তব্যের নাম" required>
+
 <label>Departure Date</label>
 <input id="date" type="date" required>
-<label>Return Date (Round Trip হলে)</label>
+
+<div id="returnBox" class="hidden">
+<label>Return Date</label>
 <input id="returnDate" type="date">
+</div>
+
 <label>Passenger Name</label>
 <input id="name" placeholder="আপনার পূর্ণ নাম" required>
+
 <label>Mobile Number</label>
 <input id="phone" type="tel" placeholder="আপনার মোবাইল নম্বর" required>
+
 <label>Passengers</label>
 <select id="passengers">
 <option>1</option><option>2</option><option>3</option>
 <option>4</option><option>5</option><option>6</option>
+<option>7</option><option>8</option><option>9</option>
 </select>
+
 <label>Additional Message</label>
-<textarea id="message" rows="3" placeholder="অতিরিক্ত কোনো তথ্য থাকলে লিখুন"></textarea>
+<textarea id="message" rows="3" placeholder="অতিরিক্ত তথ্য"></textarea>
+
 <button class="submit" type="submit">📲 SEND BOOKING ON WHATSAPP</button>
 </form>
 </div>
@@ -102,7 +113,7 @@ Domestic & International Air Ticket Booking</p>
 <h2>Popular Airlines</h2>
 <p>দেশি ও আন্তর্জাতিক বিমান সংস্থা</p>
 </div>
-<div class="airlines">
+<div class="grid">
 <div class="airline"><span>✈️</span>Biman Bangladesh</div>
 <div class="airline"><span>✈️</span>US-Bangla Airlines</div>
 <div class="airline"><span>✈️</span>Qatar Airways</div>
@@ -118,8 +129,8 @@ Domestic & International Air Ticket Booking</p>
 <div class="heading"><h2>Our Services</h2></div>
 <div class="services">
 <div class="service"><span>✈️</span><h3>Air Ticket</h3><p>Domestic & International Ticket Booking</p></div>
-<div class="service"><span>🌍</span><h3>Travel Support</h3><p>আপনার ভ্রমণের প্রয়োজনীয় সহায়তা</p></div>
-<div class="service"><span>📞</span><h3>Customer Support</h3><p>বুকিং সংক্রান্ত যোগাযোগ ও সহযোগিতা</p></div>
+<div class="service"><span>🌍</span><h3>Travel Support</h3><p>ভ্রমণের প্রয়োজনীয় সহায়তা</p></div>
+<div class="service"><span>📞</span><h3>Customer Support</h3><p>বুকিং সংক্রান্ত যোগাযোগ</p></div>
 </div>
 </section>
 
@@ -140,6 +151,11 @@ Domestic & International Air Ticket Booking</p>
 </footer>
 
 <script>
+function toggleReturn(){
+const round=document.getElementById("trip").value==="Round Trip";
+document.getElementById("returnBox").classList.toggle("hidden",!round);
+document.getElementById("returnDate").required=round;
+}
 function sendBooking(e){
 e.preventDefault();
 const v=id=>document.getElementById(id).value;
@@ -153,8 +169,9 @@ const msg="NK AIR TRAVEL - Booking Request\n"+
 "Phone: "+v("phone")+"\n"+
 "Passengers: "+v("passengers")+"\n"+
 "Message: "+v("message");
-window.location.href="https://wa.me/8801784718555?text="+encodeURIComponent(msg);
+window.open("https://wa.me/8801784718555?text="+encodeURIComponent(msg),"_blank");
 }
 </script>
+
 </body>
 </html>
